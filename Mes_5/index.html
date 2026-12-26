@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Para ti, Raquel</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="intro">
+<div class="capa" id="estrellas" aria-hidden="true"></div>
+<div class="luna" aria-hidden="true"></div>
+<div class="capa medio" id="luces" aria-hidden="true"></div>
+<div class="capa frente" id="petalos" aria-hidden="true"></div>
+<audio id="musica" loop preload="auto"><source src="assets/audio/Musicafondo.mpeg" type="audio/mpeg"></audio>
+<main class="intro-texto" id="texto">
+  <h1>Para ti, Raquel</h1>
+  <p>Espero que te guste. No es una carta muy grande, pero la hice con todo mi amor.</p>
+  <a class="btn" id="leer" href="carta.html" hidden>Leer mi carta</a>
+</main>
+<div class="ramo" id="ramo"></div>
+<button class="empezar" id="empezar">Toca para recibir tu ramo 🌻</button>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="js/efectos.js"></script>
+<script src="js/ramo.js"></script>
+<script src="js/intro.js"></script>
+</body>
+</html>

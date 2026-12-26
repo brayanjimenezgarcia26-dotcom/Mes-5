@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Feliz 5 meses, amor</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="capa" id="estrellas" aria-hidden="true"></div>
+<div class="luna" aria-hidden="true"></div>
+<div class="capa" id="corazonesAtras" aria-hidden="true"></div>
+<div class="capa medio" id="luces" aria-hidden="true"></div>
+<div class="capa frente" id="petalos" aria-hidden="true"></div>
+<div class="capa frente" id="corazonesFrente" aria-hidden="true"></div>
+<audio id="musica" loop preload="auto"><source src="assets/audio/Musicafondo.mpeg" type="audio/mpeg"></audio>
+<main id="principal">
+  <h1><span style="--i:0">Feliz</span> <span style="--i:1">5</span> <span style="--i:2">meses,</span> <span style="--i:3">amor</span></h1>
+  <p class="sub">Para Raquel, mi enana</p>
+  <button class="carta-btn" id="abrirCarta" aria-label="Ampliar la carta">
+    <img src="assets/img/Cartamano.jpeg" alt="Carta escrita a mano" id="foto">
+  </button>
+  <p class="nota">Toca la carta para leerla en grande</p>
+  <div class="amor">
+    <button class="corazon" id="corazon" aria-label="Enviar un te amo">💗</button>
+    <div class="contador">Te amo × <span id="total">0</span></div>
+    <p class="msg" id="msgamor" aria-live="polite"></p>
+  </div>
+</main>
+<span class="aviso" id="aviso" hidden>Toca ♪ para activar la música</span>
+<button class="musica-btn" id="musicaBtn" aria-label="Pausar o reproducir la música">♪</button>
+<div class="zoom" id="zoom" hidden>
+  <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+  <img src="assets/img/Cartamano.jpeg" alt="Carta escrita a mano, ampliada">
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="js/efectos.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

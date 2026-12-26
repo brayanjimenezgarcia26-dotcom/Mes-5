@@ -1,0 +1,276 @@
+/* =====================================================
+   1. VARIABLES
+   ===================================================== */
+:root{
+  --rosa:#ff8fb8;
+  --rosa-fuerte:#ff5c93;
+  --crema:#fff4ea;
+  --tinta:#4a2538;
+  --sello:#c2335f;
+  --vidrio:rgba(255,255,255,.14);
+}
+
+/* =====================================================
+   2. BASE: cielo que cambia lentamente de color
+   ===================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; padding:24px 16px 90px;
+  display:flex; flex-direction:column; align-items:center;
+  color:#fff; font-family:Newsreader,Georgia,serif; overflow-x:hidden;
+  background:linear-gradient(180deg,#24103f 0%,#5b2a6e 38%,#c9477f 75%,#ffb08f 100%);
+  background-size:100% 240%;
+  animation:amanecer 40s ease-in-out infinite alternate;
+}
+main,.musica-btn,.aviso,.empezar{z-index:6}
+main{position:relative}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes amanecer{to{background-position:0 100%}}
+
+/* =====================================================
+   3. CAPAS DE EFECTOS (las llena js/efectos.js)
+   ===================================================== */
+.capa{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+.capa.frente{z-index:4}
+.capa.medio{z-index:3}
+
+/* Estrellas */
+.estrella{
+  position:absolute; left:var(--x); top:var(--y);
+  width:var(--s); height:var(--s); border-radius:50%; background:#fff;
+  animation:titilar var(--t) ease-in-out var(--d) infinite;
+}
+@keyframes titilar{0%,100%{opacity:.15;scale:.6} 50%{opacity:1;scale:1.2}}
+
+/* Luna con resplandor */
+.luna{
+  position:fixed; top:6vh; right:9vw; width:84px; height:84px; border-radius:50%; z-index:1;
+  background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe8a8 60%,#f6c96b);
+  box-shadow:0 0 50px 18px rgba(255,232,168,.35);
+  animation:respirar 6s ease-in-out infinite;
+}
+@keyframes respirar{50%{scale:1.08; box-shadow:0 0 80px 30px rgba(255,232,168,.45)}}
+
+/* Pétalos: caen balanceándose y girando en 3D */
+.petalo{
+  position:absolute; top:-40px; left:var(--x);
+  width:var(--s); height:calc(var(--s)*1.4);
+  background:linear-gradient(135deg,rgba(255,255,255,.85),var(--c));
+  border-radius:150% 0 150% 0;
+  box-shadow:0 0 6px rgba(255,255,255,.35);
+  animation:caer var(--t) linear var(--d) infinite, girar 3s ease-in-out infinite alternate;
+}
+@keyframes caer{
+  0%{translate:0 0; opacity:0}
+  8%{opacity:.95}
+  25%{translate:var(--v) 28vh}
+  50%{translate:calc(var(--v)*-.7) 58vh}
+  75%{translate:var(--v) 86vh}
+  100%{translate:0 115vh; opacity:.9}
+}
+@keyframes girar{from{transform:rotateX(0) rotateZ(0)} to{transform:rotateX(180deg) rotateZ(220deg)}}
+
+/* Corazoncitos que suben meciéndose */
+.corazonito{
+  position:absolute; bottom:-50px; left:var(--x); font-size:var(--s);
+  color:var(--rosa); text-shadow:0 0 10px rgba(255,92,147,.7);
+  animation:subir var(--t) ease-in var(--d) infinite, balanceo 2.4s ease-in-out infinite alternate;
+}
+@keyframes subir{
+  0%{translate:0 0; opacity:0}
+  12%{opacity:.9}
+  100%{translate:var(--v) -115vh; opacity:0}
+}
+@keyframes balanceo{from{rotate:-14deg} to{rotate:14deg}}
+
+/* Luciérnagas */
+.luz{
+  position:absolute; left:var(--x); top:var(--y); width:6px; height:6px; border-radius:50%;
+  background:#fff6c2; box-shadow:0 0 10px 4px rgba(255,229,138,.6);
+  animation:vagar var(--t) ease-in-out var(--d) infinite alternate, titilar 2.6s ease-in-out infinite;
+}
+@keyframes vagar{to{translate:var(--v) -90px}}
+
+/* Estela de corazones/destellos que sigue el dedo */
+.estela{position:fixed; pointer-events:none; z-index:30; font-size:14px; color:#ffd1e3; text-shadow:0 0 8px #ff5c93}
+
+/* =====================================================
+   4. BOTONES Y TEXTOS
+   ===================================================== */
+h1{
+  font-family:Caveat,cursive; font-weight:600; margin:.1em 0; line-height:1.1;
+  font-size:clamp(2.8rem,12vw,4.6rem);
+  filter:drop-shadow(0 4px 14px rgba(255,92,147,.55));
+}
+.brillo,h1 span{
+  background:linear-gradient(90deg,#fff 0%,#ffd1e3 35%,#fff 70%,#ffe9a8 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:brillo 5s linear infinite;
+}
+@keyframes brillo{to{background-position:-220% 0}}
+.sub{font-style:italic; font-size:1.25rem; margin:.2em 0 1.4em; opacity:.95}
+
+.btn{
+  position:relative; display:inline-block; margin-top:1.2em; padding:13px 28px; overflow:hidden;
+  border-radius:999px; text-decoration:none; font-size:1.2rem; color:#fff;
+  background:linear-gradient(135deg,var(--rosa-fuerte),#c2335f);
+  box-shadow:0 8px 22px rgba(194,51,95,.5);
+  animation:entrar 1s both, latido 2.4s ease-in-out 1s infinite;
+  transition:translate .2s, box-shadow .2s;
+}
+.btn::after{
+  content:""; position:absolute; inset:0 auto 0 -60%; width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg); animation:barrido 3s ease-in-out infinite;
+}
+.btn:hover{translate:0 -3px; box-shadow:0 12px 28px rgba(194,51,95,.65)}
+@keyframes barrido{0%{left:-60%} 60%,100%{left:140%}}
+@keyframes latido{50%{scale:1.06}}
+@keyframes entrar{from{opacity:0; translate:0 18px}}
+
+/* =====================================================
+   5. PORTADA: mensaje en vidrio + jardín
+   ===================================================== */
+.intro-texto{
+  width:min(100%,30rem); margin-top:11vh; padding:26px 28px; text-align:center;
+  background:var(--vidrio); border:1px solid rgba(255,255,255,.35); border-radius:24px;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 18px 40px rgba(0,0,0,.25);
+  opacity:0; transform:translateY(30px);
+}
+.intro-texto.ver{opacity:1; translate:0 0}
+.intro-texto p{font-size:1.3rem; line-height:1.55; margin:.7em 0}
+
+.empezar{
+  position:fixed; left:50%; top:46%; translate:-50% -50%; padding:16px 28px;
+  border:0; border-radius:999px; cursor:pointer; font-size:1.2rem;
+  color:var(--tinta); background:var(--crema);
+  box-shadow:0 0 0 0 rgba(255,143,184,.8), 0 12px 28px rgba(0,0,0,.3);
+  animation:onda 2s ease-out infinite;
+}
+@keyframes onda{to{box-shadow:0 0 0 30px rgba(255,143,184,0), 0 12px 28px rgba(0,0,0,.3)}}
+
+.jardin{position:fixed; left:0; right:0; bottom:0; height:62vh; pointer-events:none; z-index:2}
+.jardin::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:38px;
+  background:linear-gradient(#3f7d4e,#1f4a2f);
+}
+.hierba{
+  position:absolute; bottom:30px; left:var(--x); width:6px; height:var(--h);
+  background:linear-gradient(#78c57c,#2e7d4f); border-radius:100% 0 0 0;
+  transform-origin:bottom;
+  animation:crecer 1.6s ease-out var(--d) both, mecerH 3s ease-in-out infinite alternate;
+}
+.flor{position:absolute; bottom:26px; width:0; height:var(--h)}
+.tallo{
+  position:absolute; left:-2px; bottom:0; width:4px; height:100%; border-radius:2px;
+  background:linear-gradient(#6fbf73,#2f6a40); transform-origin:bottom;
+  animation:crecer 2.6s ease-out var(--d) both;
+}
+.tallo::before,.tallo::after{
+  content:""; position:absolute; bottom:28%; width:24px; height:12px; background:#4c9a5e;
+}
+.tallo::before{left:4px; border-radius:0 100% 0 100%; transform:rotate(-25deg)}
+.tallo::after{right:4px; border-radius:100% 0 100% 0; transform:rotate(25deg); bottom:46%}
+.cabeza{
+  position:absolute; left:0; bottom:calc(var(--h) - 2px); width:0; height:0;
+  animation:abrir 1.3s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + 2.3s) both,
+            mecer 4s ease-in-out calc(var(--d) + 3.6s) infinite;
+}
+.cabeza::before{
+  content:""; position:absolute; left:-46px; top:-46px; width:92px; height:92px; border-radius:50%;
+  background:radial-gradient(circle,var(--c),transparent 65%); opacity:.45; filter:blur(6px);
+}
+.cabeza span{
+  position:absolute; left:-9px; top:-15px; width:18px; height:30px; border-radius:50%;
+  background:linear-gradient(var(--c),#fff9); transform:rotate(var(--a)) translateY(-17px);
+}
+.centro{position:absolute; left:-9px; top:-9px; width:18px; height:18px; border-radius:50%; background:#ffd34d; box-shadow:0 0 10px #ffd34d}
+@keyframes crecer{from{scale:1 0}}
+@keyframes abrir{from{scale:0; rotate:-90deg}}
+@keyframes mecer{50%{transform:rotate(5deg)}}
+@keyframes mecerH{to{transform:rotate(6deg)}}
+
+/* =====================================================
+   6. CARTA
+   ===================================================== */
+main{width:min(100%,36rem); text-align:center; margin-top:4vh}
+.carta-btn{
+  position:relative; display:block; width:100%; padding:12px; border:0; border-radius:4px;
+  background:var(--crema); cursor:zoom-in; rotate:-1.4deg;
+  box-shadow:0 18px 40px rgba(0,0,0,.4);
+  
+  transition:rotate .3s, scale .3s;
+}
+.carta-btn:hover{rotate:0deg; scale:1.015}
+.carta-btn::before{              /* halo rosado detrás */
+  content:""; position:absolute; inset:-14px; z-index:-1; border-radius:20px;
+  background:linear-gradient(135deg,#ff8fb8,#c88bff,#ffd1a8); filter:blur(22px); opacity:.7;
+  animation:respirar 5s ease-in-out infinite;
+}
+.carta-btn::after{               /* cinta adhesiva */
+  content:""; position:absolute; top:-12px; left:50%; width:110px; height:28px; translate:-50% 0;
+  background:rgba(255,226,160,.8); rotate:-3deg; box-shadow:0 2px 4px rgba(0,0,0,.2);
+}
+.carta-btn img{display:block; width:100%; height:auto}
+@keyframes desplegar{from{opacity:0; translate:0 70px; rotate:-10deg; scale:.85}}
+.nota{font-style:italic; font-size:.98rem; margin:1em 0 1.8em; opacity:.9}
+
+.amor{text-align:center}
+.corazon{
+  width:100px; height:100px; border:0; border-radius:50%; cursor:pointer; font-size:3rem; line-height:1;
+  background:var(--vidrio); border:1px solid rgba(255,255,255,.4);
+  animation:latido 1.6s ease-in-out infinite, ondaRosa 2s ease-out infinite;
+}
+.corazon:active{scale:1.25}
+@keyframes ondaRosa{0%{box-shadow:0 0 0 0 rgba(255,143,184,.8)} 100%{box-shadow:0 0 0 30px rgba(255,143,184,0)}}
+.contador{font-family:Caveat,cursive; font-size:1.9rem; margin-top:.3em}
+.msg{min-height:1.6em; font-style:italic; margin:.4em 0 0}
+
+.musica-btn{
+  position:fixed; right:16px; bottom:16px; width:50px; height:50px; border:0; border-radius:50%;
+  background:linear-gradient(135deg,var(--rosa-fuerte),#c2335f); color:#fff; font-size:1.4rem; cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+.musica-btn.off{opacity:.85; animation:latido 1.4s ease-in-out infinite}
+.aviso{position:fixed; right:76px; bottom:26px; padding:7px 14px; border-radius:16px; background:var(--crema); color:var(--tinta); font-size:.92rem}
+
+/* =====================================================
+   7. CARTA AMPLIADA
+   ===================================================== */
+.zoom{position:fixed; inset:0; z-index:20; overflow:auto; padding:58px 10px 24px; text-align:center; background:rgba(20,8,32,.93)}
+.zoom img{width:min(100%,900px); height:auto}
+.cerrar{
+  position:fixed; top:12px; right:14px; z-index:21; width:44px; height:44px; border:0; border-radius:50%;
+  background:var(--crema); color:var(--tinta); font-size:1.2rem; cursor:pointer;
+}
+
+/* =====================================================
+   8. CELULARES Y ACCESIBILIDAD
+   ===================================================== */
+@media(max-width:520px){
+  .luna{width:60px; height:60px; right:6vw}
+  .intro-texto{padding:20px; margin-top:8vh}
+  .intro-texto p{font-size:1.18rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .capa{display:none}
+  .intro-texto{opacity:1; translate:0 0}
+}
+[hidden]{display:none!important}
+
+/* =====================================================
+   9. RAMO DE GIRASOLES (portada)
+   ===================================================== */
+.intro-texto{margin-top:3vh}
+.ramo{
+  position:relative; z-index:5; margin:1vh auto 0;
+  width:min(80vw,330px,calc(46vh*.77));
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));
+}
+.ramo svg{display:block; width:100%; height:auto; overflow:visible}
+.letra{display:inline-block}
